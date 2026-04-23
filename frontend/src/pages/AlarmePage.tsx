@@ -671,7 +671,6 @@ interface AlarmTextsModalProps {
 }
 
 function AlarmTextsModal({ open, onClose, alarmTexts, onChange, onSave, saving }: AlarmTextsModalProps) {
-  const [focusedType, setFocusedType] = useState<(typeof ALARM_TEXT_TYPES)[number] | null>(null)
   const inputRefs = useRef<Record<string, HTMLInputElement | HTMLTextAreaElement | null>>({})
 
   const insertVariable = useCallback(
@@ -711,8 +710,6 @@ function AlarmTextsModal({ open, onClose, alarmTexts, onChange, onSave, saving }
               minRows={2}
               value={alarmTexts[type] ?? ''}
               onChange={(e) => onChange({ ...alarmTexts, [type]: e.target.value })}
-              onFocus={() => setFocusedType(type)}
-              onBlur={() => setFocusedType(null)}
               inputRef={(el) => {
                 inputRefs.current[type] = el
               }}
