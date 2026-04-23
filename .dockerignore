@@ -1,0 +1,11 @@
+.git
+.github
+**/node_modules
+**/dist
+**/.vite
+**/coverage
+**/.DS_Store
+**/*.log
+.env
+terminals
+agent-transcripts
